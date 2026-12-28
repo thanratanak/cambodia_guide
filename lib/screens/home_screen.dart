@@ -60,13 +60,13 @@ class HomeScreen extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             children: [
               MenuCard(
-                emoji: '✈️',
+                icon: 'assets/icons/airport.png',
                 title: 'Just landed',
                 onTap: () =>
                     openScreen(context, const GuideScreen(guide: airportGuide)),
               ),
               MenuCard(
-                emoji: '🛺',
+                icon: 'assets/icons/transport.png',
                 title: 'Getting around',
                 onTap: () => openScreen(
                   context,
@@ -74,13 +74,13 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               MenuCard(
-                emoji: '💬',
+                icon: 'assets/icons/phrases.png',
                 title: 'Khmer phrases',
                 onTap: () => openScreen(context, const PhrasesScreen()),
               ),
-              const MenuCard(emoji: '🍜', title: 'Food'),
-              const MenuCard(emoji: '🏛️', title: 'Phnom Penh'),
-              const MenuCard(emoji: '🏍️', title: 'Motorbike route'),
+              const MenuCard(icon: 'assets/icons/food.png', title: 'Food'),
+              const MenuCard(icon: 'assets/icons/phnompenh.png', title: 'Phnom Penh'),
+              const MenuCard(icon: 'assets/icons/motorbike.png', title: 'Motorbike route'),
             ],
           ),
           const SizedBox(height: 32),

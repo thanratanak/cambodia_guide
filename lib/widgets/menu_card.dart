@@ -5,13 +5,13 @@ import '../main.dart';
 // A white card on the Home screen.
 // If onTap is null, the card is faded and shows a SOON badge.
 class MenuCard extends StatelessWidget {
-  final String emoji;
+  final String icon; // picture in assets/icons
   final String title;
   final VoidCallback? onTap;
 
   const MenuCard({
     super.key,
-    required this.emoji,
+    required this.icon,
     required this.title,
     this.onTap,
   });
@@ -38,7 +38,7 @@ class MenuCard extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(emoji, style: const TextStyle(fontSize: 32)),
+                      Image.asset(icon, width: 44, height: 44),
                       const SizedBox(height: 4),
                       Text(
                         title,

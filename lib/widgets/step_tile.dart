@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../data.dart';
 import '../main.dart';
 
-// One step of a guide: an emoji in a colored circle, with text beside it.
+// One step of a guide: an icon in a colored circle, with text beside it.
 // Steps 1, 3, 5... have the circle on the left, the others on the right.
 class StepTile extends StatelessWidget {
   final GuideStep step;
@@ -28,7 +28,7 @@ class StepTile extends StatelessWidget {
         color: circleColors[index % circleColors.length],
         shape: BoxShape.circle,
       ),
-      child: Text(step.emoji, style: const TextStyle(fontSize: 40)),
+      child: Image.asset(step.icon, width: 52, height: 52),
     );
 
     final Widget words = Expanded(

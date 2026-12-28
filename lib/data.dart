@@ -2,12 +2,12 @@
 // To change a price or add a phrase, edit it here.
 
 class GuideStep {
-  final String emoji;
+  final String icon; // picture in assets/icons
   final String title;
   final String text;
 
   const GuideStep({
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.text,
   });
@@ -42,21 +42,21 @@ const Guide airportGuide = Guide(
   subtitle: 'Three things to do before you leave.',
   steps: [
     GuideStep(
-      emoji: '📶',
+      icon: 'assets/icons/sim.png',
       title: 'Get a SIM card',
       text:
           'Smart, Cellcard and Metfone all have good service. '
           'A plan costs about \$5–20. Check that it works before you go.',
     ),
     GuideStep(
-      emoji: '💵',
+      icon: 'assets/icons/cash.png',
       title: 'Cash and riel',
       text:
           'Many shops take QR payments, and visitors can use the Bakong '
           'Tourists app. Keep some small cash too. \$1 is about 4,000 riel.',
     ),
     GuideStep(
-      emoji: '🚌',
+      icon: 'assets/icons/bus.png',
       title: 'Airport to city',
       text:
           'The shuttle bus from Techo airport is the cheapest, about \$0.50. '
@@ -71,14 +71,14 @@ const Guide transportGuide = Guide(
   subtitle: 'In the city, and on to the next one.',
   steps: [
     GuideStep(
-      emoji: '🛺',
+      icon: 'assets/icons/rideapp.png',
       title: 'Ride apps',
       text:
           'Grab, Tada and PassApp show the price before you ride. '
           'In a small town, agree on the price with the tuk-tuk driver first.',
     ),
     GuideStep(
-      emoji: '🚍',
+      icon: 'assets/icons/ferry.png',
       title: 'Bus, train and ferry',
       text:
           'Book a seat online with BookMe+ or redBus. Phnom Penh to '
