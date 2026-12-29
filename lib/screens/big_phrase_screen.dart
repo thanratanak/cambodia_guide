@@ -21,24 +21,15 @@ class BigPhraseScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   children: [
-                    // Animation: the Khmer text grows from half size to full.
-                    TweenAnimationBuilder<double>(
-                      tween: Tween(begin: 0.5, end: 1),
-                      duration: const Duration(milliseconds: 400),
-                      curve: Curves.easeOut,
-                      builder: (context, size, child) {
-                        return Transform.scale(scale: size, child: child);
-                      },
-                      // FittedBox makes long phrases smaller so they fit.
-                      child: FittedBox(
-                        child: Text(
-                          phrase.khmer,
-                          style: const TextStyle(
-                            fontSize: 80,
-                            height: 1.8,
-                            fontWeight: FontWeight.bold,
-                            color: darkColor,
-                          ),
+                    // FittedBox makes long phrases smaller so they fit.
+                    FittedBox(
+                      child: Text(
+                        phrase.khmer,
+                        style: const TextStyle(
+                          fontSize: 80,
+                          height: 1.8,
+                          fontWeight: FontWeight.bold,
+                          color: darkColor,
                         ),
                       ),
                     ),
