@@ -33,14 +33,14 @@ class _PhrasesScreenState extends State<PhrasesScreen> {
     }
     return phrases.where((p) {
       return p.english.toLowerCase().contains(search) ||
-          p.sound.toLowerCase().contains(search) ||
-          p.khmer.contains(search);
+          p.sound.toLowerCase().contains(search);
     }).toList();
   }
 
   @override
   Widget build(BuildContext context) {
     final List<Phrase> visiblePhrases = getVisiblePhrases();
+    final bool isSearching = searchText.trim().isNotEmpty;
 
     return Scaffold(
       appBar: AppBar(),
@@ -91,13 +91,13 @@ class _PhrasesScreenState extends State<PhrasesScreen> {
                 ChoiceChip(
                   label: Text(group),
                   // No chip is selected during a search.
-                  selected: searchText.trim().isEmpty && group == selectedGroup,
+                  selected: !isSearching && group == selectedGroup,
                   showCheckmark: false,
                   selectedColor: darkColor,
                   backgroundColor: Colors.white,
                   labelStyle: TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: searchText.trim().isEmpty && group == selectedGroup
+                    color: !isSearching && group == selectedGroup
                         ? Colors.white
                         : darkColor,
                   ),

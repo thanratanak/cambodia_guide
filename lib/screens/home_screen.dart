@@ -79,8 +79,14 @@ class HomeScreen extends StatelessWidget {
                 onTap: () => openScreen(context, const PhrasesScreen()),
               ),
               const MenuCard(icon: 'assets/icons/food.png', title: 'Food'),
-              const MenuCard(icon: 'assets/icons/phnompenh.png', title: 'Phnom Penh'),
-              const MenuCard(icon: 'assets/icons/motorbike.png', title: 'Motorbike route'),
+              const MenuCard(
+                icon: 'assets/icons/phnompenh.png',
+                title: 'Phnom Penh',
+              ),
+              const MenuCard(
+                icon: 'assets/icons/motorbike.png',
+                title: 'Motorbike route',
+              ),
             ],
           ),
           const SizedBox(height: 32),
