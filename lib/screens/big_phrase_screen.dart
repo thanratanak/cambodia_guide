@@ -52,6 +52,7 @@ class BigPhraseScreen extends StatelessWidget {
                 ),
               ),
             ),
+            // Close button in the top right corner.
             Positioned(
               top: 12,
               right: 12,

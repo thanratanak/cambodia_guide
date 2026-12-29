@@ -7,6 +7,7 @@ import '../widgets/step_tile.dart';
 import 'guide_screen.dart';
 import 'phrases_screen.dart';
 
+// The first screen of the app.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -32,6 +33,7 @@ class HomeScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          // Welcome text
           const Text(
             'សូមស្វាគមន៍',
             style: TextStyle(fontSize: 16, color: greyColor),
@@ -49,6 +51,7 @@ class HomeScreen extends StatelessWidget {
             style: TextStyle(fontSize: 15, color: greyColor),
           ),
           const SizedBox(height: 16),
+          // 6 cards in a grid with 3 columns.
           GridView.count(
             crossAxisCount: 3,
             mainAxisSpacing: 8,
@@ -62,22 +65,25 @@ class HomeScreen extends StatelessWidget {
               MenuCard(
                 icon: 'assets/icons/airport.png',
                 title: 'Just landed',
-                onTap: () =>
-                    openScreen(context, const GuideScreen(guide: airportGuide)),
+                onTap: () {
+                  openScreen(context, const GuideScreen(guide: airportGuide));
+                },
               ),
               MenuCard(
                 icon: 'assets/icons/transport.png',
                 title: 'Getting around',
-                onTap: () => openScreen(
-                  context,
-                  const GuideScreen(guide: transportGuide),
-                ),
+                onTap: () {
+                  openScreen(context, const GuideScreen(guide: transportGuide));
+                },
               ),
               MenuCard(
                 icon: 'assets/icons/phrases.png',
                 title: 'Khmer phrases',
-                onTap: () => openScreen(context, const PhrasesScreen()),
+                onTap: () {
+                  openScreen(context, const PhrasesScreen());
+                },
               ),
+              // These 3 have no onTap yet, so they show a SOON badge.
               const MenuCard(icon: 'assets/icons/food.png', title: 'Food'),
               const MenuCard(
                 icon: 'assets/icons/phnompenh.png',
@@ -90,6 +96,8 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 32),
+
+          // The airport steps are also shown on the home screen.
           Text(
             airportGuide.title,
             style: const TextStyle(
@@ -105,6 +113,8 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 20),
           for (int i = 0; i < airportGuide.steps.length; i++)
             StepTile(step: airportGuide.steps[i], index: i),
+
+          // Footer
           const Divider(),
           const SizedBox(height: 8),
           const Text(

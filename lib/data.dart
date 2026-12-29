@@ -1,6 +1,7 @@
 // All the text in the app is in this file.
 // To change a price or add a phrase, edit it here.
 
+// One step of a guide, for example "Get a SIM card".
 class GuideStep {
   final String icon; // picture in assets/icons
   final String title;
@@ -13,8 +14,9 @@ class GuideStep {
   });
 }
 
+// A guide is a list of steps with a title, for example "At the airport".
 class Guide {
-  final String label;
+  final String label; // small text above the title
   final String title;
   final String subtitle;
   final List<GuideStep> steps;
@@ -27,8 +29,9 @@ class Guide {
   });
 }
 
+// One Khmer phrase with its English meaning and how to say it.
 class Phrase {
-  final String group;
+  final String group; // which chip it belongs to
   final String english;
   final String sound; // how to say it
   final String khmer;
@@ -36,6 +39,7 @@ class Phrase {
   const Phrase(this.group, this.english, this.sound, this.khmer);
 }
 
+// Guide 1: shown when you tap "Just landed".
 const Guide airportGuide = Guide(
   label: 'Just landed',
   title: 'At the airport',
@@ -65,6 +69,7 @@ const Guide airportGuide = Guide(
   ],
 );
 
+// Guide 2: shown when you tap "Getting around".
 const Guide transportGuide = Guide(
   label: 'Getting around',
   title: 'Ride, bus or ferry',
@@ -87,6 +92,7 @@ const Guide transportGuide = Guide(
   ],
 );
 
+// The chips on the phrases screen.
 const List<String> phraseGroups = [
   'Greetings',
   'In a tuk-tuk',
@@ -94,6 +100,7 @@ const List<String> phraseGroups = [
   'Numbers',
 ];
 
+// All phrases. Each one says which group (chip) it is in.
 const List<Phrase> phrases = [
   Phrase('Greetings', 'Hello (polite)', 'chum reap suor', 'ជំរាបសួរ'),
   Phrase('Greetings', 'Hi', 'suo-sdey', 'សួស្តី'),

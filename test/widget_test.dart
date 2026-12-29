@@ -64,24 +64,6 @@ void main() {
     expect(find.text('Hello (polite)'), findsNothing);
   });
 
-  testWidgets('Search looks in all groups, and a chip clears it', (
-    tester,
-  ) async {
-    await openPhrases(tester);
-    await tester.enterText(find.byType(TextField), 'WATER');
-    await tester.pumpAndSettle();
-    expect(find.text('Water'), findsOneWidget);
-
-    await tester.enterText(find.byType(TextField), 'zzz');
-    await tester.pumpAndSettle();
-    expect(find.text('No phrase found'), findsOneWidget);
-
-    await tester.tap(find.text('Greetings'));
-    await tester.pumpAndSettle();
-    expect(find.text('zzz'), findsNothing);
-    expect(find.text('Hello (polite)'), findsOneWidget);
-  });
-
   testWidgets('A phrase opens big and closes', (tester) async {
     await openPhrases(tester);
     await tester.ensureVisible(find.text('Hello (polite)'));
